@@ -24,6 +24,30 @@
           "value": "猜想比较从同一整数出发的两种过程的总步数，其中一种在每步选取最小质因子，另一种在每步选取最大质因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The base branch stops at zero, and one is unreachable from an allowed index since a positive remainder after subtracting a prime divisor is its positive multiple. Prime indices and four allow equality, including the initial index two.",
+        "correspondence": {
+          "conclusion": "The signed smallest-factor count minus the largest-factor count must be at least zero for every permitted starting index, matching the inequality and its equivalent verbal form in the source.",
+          "correspondence": "The Lean natural quantifier and inclusive lower bound reproduce the offset. The minimum factor, maximum of the prime-factor set, recursive increments and integer casts reproduce both counts and their difference. The final integer inequality has the original nonnegative direction.",
+          "definitions": "The sequence description defines the two counts as walks to zero with the extreme prime factor recomputed at each step. The frozen target uses recursive natural step counts and subtracts them in the integers.",
+          "hypotheses": "Every natural starting index at least two is permitted. Prime factors exist at each positive intermediate argument because the remainder from subtracting a prime divisor is a nonnegative multiple of that divisor.",
+          "reviewer": "site-review-Rn6uyIb9DXJL03APjqIFCJ_OgbWQogw8VIkc6AHGcVg",
+          "scope": "This source audit covers the independently stated third Comments entry. The fourth Comments entry concerns finiteness of the fibers of positive values and has a separate permanent topic and a corresponding fixed upstream theorem.",
+          "source_statement": "The third Comments entry of OEIS A399155 states that every sequence value at an index at least two is nonnegative, equivalently that largest-prime-factor subtraction never takes more steps than smallest-prime-factor subtraction."
+        },
+        "dependencies": "The target uses Mathlib natural prime-factor definitions, finite-set supremum, well-founded recursion and integer coercions. The fixed dossier and upstream lemmas document comparison ingredients and the independent positive-fiber theorem.",
+        "domains": "The indices and step counts are natural numbers, with indices at least two in the claim. The difference and its comparison with zero are over the integers.",
+        "evidence": {
+          "audit_sha256": "39d00842da1cf1c86796a649a3156664aa1813e6d5e63f7df08a356939b784f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6e968c44232a67f5beb79cbb28d886b0becaee2a33b787ed068c77541d51e5e"
+        },
+        "nonvacuity": "Every natural index starting at two meets the premise and both walks terminate. At six the source example gives three steps and two steps respectively, so the signed difference is one.",
+        "preparer": "site-publication-57a333e4a2a23ee6f98b46178d62d389fb1440dc",
+        "reviewer": "site-review-Rn6uyIb9DXJL03APjqIFCJ_OgbWQogw8VIkc6AHGcVg",
+        "source_sha256": "f89b93a5c3c73b29bf67f26d616c2f6694ffa52d4145641149e1ed062eb93283",
+        "target_digest": "358488e048e84c72f6e76705bb35de5f4b64293e3c211407df587fb3288566f8"
+      },
       "source": {
         "authors": [
           "Jaylen Dilkhush"
@@ -34,7 +58,7 @@
         "revision": "57a333e4a2a23ee6f98b46178d62d389fb1440dc",
         "sha256": "f89b93a5c3c73b29bf67f26d616c2f6694ffa52d4145641149e1ed062eb93283"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "358488e048e84c72f6e76705bb35de5f4b64293e3c211407df587fb3288566f8"
     }
   }
