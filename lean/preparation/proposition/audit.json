@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the walk stops with count zero. At two and all prime inputs the first subtraction reaches zero. A positive remainder is a multiple of a prime and cannot equal one.",
+      "clause": "smallest-factor-walk",
+      "conclusion": "The returned natural number counts each subtraction once and gives the source function f for every allowed starting index.",
+      "definitions": "The recursive call subtracts Nat.minFac of the current argument and adds one to the tail count, exactly implementing the smallest prime factor walk.",
+      "dependencies": "Mathlib supplies Nat.minFac, primality and positivity of minimum factors. The decreasing argument uses Nat.sub_lt to justify recursion.",
+      "hypotheses": "At every argument at least two the smallest prime factor exists, divides the argument and is positive. The terminal branch handles zero.",
+      "nonvacuity": "The starting index two satisfies the hypothesis and gives one subtraction. The source example at six gives three smallest-factor steps.",
+      "quantifiers": "The function takes a natural number as its argument. The enclosing proposition covers every starting index at least two.",
+      "scope_and_credit": "The definition is anchored in the description of A399155 and the first walk in its examples. Jaylen Dilkhush is the entry author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime argument has itself as its sole prime divisor. Any composite argument at least two has a nonempty set of prime factors.",
+      "clause": "greatest-factor-selection",
+      "conclusion": "The selected greatest factor is a prime divisor at least two and no smaller than any other prime divisor of the current integer.",
+      "definitions": "Taking the supremum of the finite set of natural prime divisors with the identity map selects its maximum element.",
+      "dependencies": "Mathlib provides the finite set of prime factors and supremum. Membership of the maximum follows from the nonempty finite set.",
+      "hypotheses": "Nonemptiness follows from the current integer being greater than one, as used in the recursive definition of the largest-factor count.",
+      "nonvacuity": "At six the prime factors are two and three, and the supremum selects three, matching the example in the original entry.",
+      "quantifiers": "For each current integer at least two there is a nonempty finite set of prime divisors. The selection is made for that integer.",
+      "scope_and_credit": "The largest-factor selection implements the second walk in the original A399155 description. The formula cross-reference was credited later to Antti Karttunen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base case returns zero for an argument below two. Starting at least two cannot reach one because each remainder is a multiple of a prime divisor.",
+      "clause": "largest-factor-walk",
+      "conclusion": "The natural number returned by the recurrence is the number of largest-prime-factor subtractions to reach zero, as in the source definition of g.",
+      "definitions": "The recurrence subtracts GreatestPrimeFactor of the current argument, recursively counts the remaining walk and adds one.",
+      "dependencies": "The greatest factor is attained by a prime factor by Finset.sup_mem_of_nonempty and Nat.nonempty_primeFactors. Its positivity supplies the strict decrease.",
+      "hypotheses": "The recursive branch requires an argument at least two. The maximum of its nonempty prime-divisor set is positive and divides that argument.",
+      "nonvacuity": "At starting index six the source gives the walk from six to three to zero with two steps, and the recurrence has the same two transitions.",
+      "quantifiers": "The largest-factor count is defined for natural arguments, and the target compares it with the smallest-factor count for every starting index at least two.",
+      "scope_and_credit": "A399155 defines this walk in the sequence description. The cross-reference to A309892 acknowledges Antti Karttunen for the later formula entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is terminal. The one branch serves totality of the natural recursion and is unreachable from any allowed starting index after subtracting a prime divisor.",
+      "clause": "termination-and-recomputation",
+      "conclusion": "The argument strictly decreases to zero. All positive intermediate values are at least two, so the two recursive counts agree with the walks to zero.",
+      "definitions": "Both recursive definitions evaluate the chosen prime factor on their own current argument and decrease that argument before counting the remaining steps.",
+      "dependencies": "The explicit termination measures are the natural arguments. Positivity of the selected prime factors justifies Nat.sub_lt in both decreasing proofs.",
+      "hypotheses": "Each recursive branch starts with an integer at least two and subtracts a prime divisor. The divisor is positive and at most the current integer.",
+      "nonvacuity": "Both walks are defined on every integer at least two. The prime index two and composite index six illustrate attainable terminal paths.",
+      "quantifiers": "The walk invariant applies at every intermediate argument of either recursive process for any starting natural index at least two.",
+      "scope_and_credit": "These are the termination properties implicit in the original OEIS description of the two walks reaching zero. They preserve the offset and add no restriction on the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal counts yield zero and a strictly smaller first count would yield a negative value. The integer type therefore preserves the possibility of a counterexample.",
+      "clause": "integer-difference",
+      "conclusion": "The resulting signed integer is the sequence value whose nonnegativity is to be proved, preserving the order of the two counts.",
+      "definitions": "The source sequence is the smallest-factor count minus the largest-factor count. Both natural counts are coerced to integers before subtraction.",
+      "dependencies": "The target uses standard integer subtraction and natural-to-integer coercions. It computes the difference directly from the two local recursive definitions.",
+      "hypotheses": "Both counts are defined on the full intended domain at least two, so their difference is defined for every source index.",
+      "nonvacuity": "The source example at six has smallest-factor count three and largest-factor count two, giving the integer sequence value one.",
+      "quantifiers": "For each natural starting index covered by the target, the difference uses the two step counts evaluated at that same index.",
+      "scope_and_credit": "The sequence difference appears in the A399155 description. The later Formula entry credits Antti Karttunen for the cross-reference to the two existing OEIS step-count sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive inequality allows equality at prime indices and four, as reported in the source. The starting index two is included and the terminal zero is not a sequence index.",
+      "clause": "universal-nonnegativity",
+      "conclusion": "The integer difference is greater than or equal to zero at every allowed index, equivalently the largest-factor walk takes at most as many steps.",
+      "definitions": "The two local recursive natural counts are converted to integers and subtracted in the same order as the original definition of the sequence.",
+      "dependencies": "The statement requires only Mathlib and the frozen local walk definitions. The separately recorded upstream private lemmas supply comparison ingredients.",
+      "hypotheses": "The only restriction on a starting index is being at least two. This includes all prime and composite indices in the source offset.",
+      "nonvacuity": "The domain contains two and all larger natural numbers. A single negative value on that domain would refute the universal inequality.",
+      "quantifiers": "The Lean universal quantifier ranges over all natural numbers, with the implication selecting exactly the sequence indices at least two.",
+      "scope_and_credit": "The third A399155 Comments entry explicitly presents this complete universal conjecture. The fourth entry asks independently about finite positive-value fibers. The source credits Jaylen Dilkhush as entry author.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6e968c44232a67f5beb79cbb28d886b0becaee2a33b787ed068c77541d51e5e",
+  "repository": "lean4human/L4H-20261211-001828-9650-AllTermsOfA399155AreNonnegative",
+  "reviewer_operation": "site-review-Rn6uyIb9DXJL03APjqIFCJ_OgbWQogw8VIkc6AHGcVg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry defines the two prime-factor subtraction counts in its description, sets the offset to two and explicitly asserts nonnegativity for all indices at least two in its third Comments entry. The frozen README states both counts, their signed difference, the recomputation and termination conditions, and the complete universal inequality. Each of these elements is matched to the exact Lean definitions and proposition. The equivalent verbal comparison is fully preserved by the integer inequality. The fourth Comments entry independently concerns the finiteness of positive-value fibers and is registered separately. The author line identifies Jaylen Dilkhush, and the later formula cross-reference credits Antti Karttunen. The registered original-conjecture reference and the related supporting references respect these scopes.",
+  "source_digest": "f89b93a5c3c73b29bf67f26d616c2f6694ffa52d4145641149e1ed062eb93283",
+  "target_id": "proposition"
+}
