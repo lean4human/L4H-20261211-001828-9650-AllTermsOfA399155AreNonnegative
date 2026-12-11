@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001828-9650-AllTermsOfA399155AreNonnegative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 2$, let $f(n)$ be the number of steps needed to reach $0$ from $n$ by repeatedly subtracting the smallest prime factor of the current integer. Let $g(n)$ be the corresponding count when each step subtracts the largest prime factor. Set $a(n)=f(n)-g(n)$.\n\nThe conjecture asserts that\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 2\\implies a(n)\\ge 0.$$",
+          "title": "Nonnegativity Conjecture for OEIS A399155",
+          "value": "The conjecture compares the total lengths of two walks that start at the same integer and choose opposite extreme prime factors at every step."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 2$，从 $n$ 开始，每一步减去当前整数的最小质因子，记到达 $0$ 所需的步数为 $f(n)$。若每一步减去当前整数的最大质因子，记相应的步数为 $g(n)$。令 $a(n)=f(n)-g(n)$。\n\n猜想断言\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 2\\implies a(n)\\ge 0.$$",
+          "title": "OEIS A399155 的非负性猜想",
+          "value": "猜想比较从同一整数出发的两种过程的总步数，其中一种在每步选取最小质因子，另一种在每步选取最大质因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaylen Dilkhush"
+        ],
+        "locator": "Third entry in the Comments section of OEIS A399155. The entry description defines the sequence and the Offset section gives its starting index.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Jaylen Dilkhush as its author. The conjecture is the third Comments entry and carries no separate byline. The second Formula entry credits Antti Karttunen for the later cross-reference to OEIS A175126 and A309892. The fixed Trureturing dossier records that a formula for the smallest-factor count and a bound for the largest-factor count imply the comparison.",
+        "revision": "57a333e4a2a23ee6f98b46178d62d389fb1440dc",
+        "sha256": "f89b93a5c3c73b29bf67f26d616c2f6694ffa52d4145641149e1ed062eb93283"
+      },
+      "state": "preparing",
+      "target_digest": "358488e048e84c72f6e76705bb35de5f4b64293e3c211407df587fb3288566f8"
+    }
+  }
 }
