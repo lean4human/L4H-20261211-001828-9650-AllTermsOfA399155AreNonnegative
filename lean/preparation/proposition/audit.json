@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A prime input, including two, takes one step to zero. An input of zero contributes no further steps.",
+      "clause": "smallest-factor-walk",
+      "conclusion": "The recursive branch subtracts the current least prime divisor and adds one to the remaining step count.",
+      "definitions": "The function Nat.minFac chooses the least prime divisor of the current natural number in the recursive branch.",
+      "dependencies": "Nat.minFac_pos supports the strict-decrease proof through Nat.sub_lt, using the positive current value.",
+      "hypotheses": "The guarded recursive branch uses a current value at least two, where a smallest prime divisor exists.",
+      "nonvacuity": "The admissible start two invokes the subtraction branch once and reaches the zero base case.",
+      "quantifiers": "The walk is evaluated at every current natural number reached from an initial index at least two.",
+      "scope_and_credit": "The least-factor walk comes from the A399155 description. The separate A175126 citation identifies the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime factor set of two is the singleton containing two. The guard handles zero before any factor is needed.",
+      "clause": "greatest-factor-selection",
+      "conclusion": "The chosen natural number is the largest prime divisor for every current state where subtraction is required.",
+      "definitions": "The supremum of the finite set of natural prime divisors equals its largest member when the set is nonempty.",
+      "dependencies": "Mathlib supplies the finite prime factor set and the natural-number order used by the finite supremum.",
+      "hypotheses": "A current value above one has a nonempty finite set of prime divisors, so the maximum exists and is positive.",
+      "nonvacuity": "At the composite state six the maximum is three, so the two rules can make different first moves.",
+      "quantifiers": "At each active state of the second walk, the selected factor is computed from that current natural number.",
+      "scope_and_credit": "The largest-factor rule is part of the original sequence description. A309892 is a cross-reference for that walk.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a prime the current value itself is the largest factor and the next state is zero, with zero further moves.",
+      "clause": "largest-factor-walk",
+      "conclusion": "The supremum is positive because it dominates a positive prime divisor. Subtracting it strictly decreases the recursive argument.",
+      "definitions": "The next state subtracts the current greatest prime factor. The function counts that move and the moves from the remainder.",
+      "dependencies": "Nat.nonempty_primeFactors produces the witness, Finset.le_sup bounds it by the supremum, and Nat.sub_lt gives decrease.",
+      "hypotheses": "In the recursive branch the current value is above one. The nonempty prime factor set provides a positive witness.",
+      "nonvacuity": "At six the largest-factor walk subtracts three twice and reaches zero after two moves.",
+      "quantifiers": "Every natural starting index at least two is covered, and the recurrence applies at each active state.",
+      "scope_and_credit": "This recurrence implements Dilkhush’s second walk. The replacement supplies its termination argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive remainder is at least two. From an allowed start only zero can meet the guard for values below two.",
+      "clause": "termination-and-recomputation",
+      "conclusion": "Subtracting that divisor gives a smaller nonnegative multiple of it. Thus each walk eventually reaches zero.",
+      "definitions": "Both recurrences call the same counting function on the remainder, which recomputes its respective factor there.",
+      "dependencies": "The mathematical reading uses prime divisibility and well-founded natural descent. Lean’s recursion uses the two decrease proofs.",
+      "hypotheses": "At each active state the chosen prime divisor is at least two, divides the current integer, and is at most that integer.",
+      "nonvacuity": "The smallest-factor walk from six visits four and two before zero. The largest-factor walk from six visits three before zero.",
+      "quantifiers": "The descent and divisibility properties hold at every active state reached by either walk from every admissible start.",
+      "scope_and_credit": "The manuscript spells out the termination and recomputation implicit in the original OEIS step counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a prime including two, both walks have one step, so the integer difference is zero.",
+      "clause": "integer-difference",
+      "conclusion": "Subtracting after the casts preserves the sign of the difference needed by the conjecture.",
+      "definitions": "The smallest-factor count is the minuend and the largest-factor count is the subtrahend, both cast from naturals to integers.",
+      "dependencies": "The Lean term uses the two natural-valued counts and ordinary subtraction in the integers.",
+      "hypotheses": "Both counts are defined by their decreasing recurrences on natural starting values at least two.",
+      "nonvacuity": "The two counts at six are three and two, respectively, yielding an integer difference of one.",
+      "quantifiers": "At each admissible natural index, the signed difference is formed from the two counts at that same index.",
+      "scope_and_credit": "The sequence description defines the order of subtraction. Karttunen’s signed Formula entry identifies the two OEIS counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index two is included and gives equality. Indices zero and one are outside the source range.",
+      "clause": "universal-nonnegativity",
+      "conclusion": "Zero is at most the smallest-factor count minus the largest-factor count. Equality is allowed.",
+      "definitions": "The two recursive counts supply the sequence term through their signed integer difference.",
+      "dependencies": "The proposition uses its two recursive definitions, natural order for the index, and integer order for the difference.",
+      "hypotheses": "The sole premise is the natural starting index being at least two, as given in the original third comment.",
+      "nonvacuity": "The premise holds at two and at every larger natural number, including composite indices such as six.",
+      "quantifiers": "The proposition quantifies every natural index and applies its conclusion to each index at least two.",
+      "scope_and_credit": "The third Comments entry is the full conjecture. The fourth entry separately concerns the sizes of positive-value fibers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b45b4313a39a4d2a2b23f16d7f38c1fc1b70195ab9dbe85fe102867108a69ed",
+  "repository": "lean4human/L4H-20261211-001828-9650-AllTermsOfA399155AreNonnegative",
+  "reviewer_operation": "site-review-yyJv-PdAauwqWQnd4XDMdu4BIGHHEWlO7LG06713q0A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The primary source defines both terminating walks in the A399155 description and gives the starting index in the Offset section. The third comment asserts that all sequence terms from index two are nonnegative and gives the equivalent ordering of the two counts. The frozen manuscript and target include both current-factor recurrences, the natural domain and lower bound, the zero stopping state, and the signed difference in the required direction. The first two comments state identities, and the fourth gives a separately formulated positive-fiber finiteness claim. Jaylen Dilkhush is the entry author, while Antti Karttunen signed the later cross-reference. The replacement supports well-founded recursion for the largest-factor walk by deriving positivity of the finite supremum from a positive prime divisor.",
+  "source_digest": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5",
+  "target_id": "proposition"
+}
