@@ -16,6 +16,7 @@ where
   termination_by n
   decreasing_by
     have hn : 1 < n := by omega
-    have hm : GreatestPrimeFactor n ∈ n.primeFactors :=
-      Finset.sup_mem_of_nonempty (f := id) (Nat.nonempty_primeFactors.mpr hn)
-    exact Nat.sub_lt (by omega) (Nat.prime_of_mem_primeFactors hm).pos
+    obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.mpr hn
+    have hpos : 0 < n.primeFactors.sup id :=
+      lt_of_lt_of_le (Nat.prime_of_mem_primeFactors hp).pos (Finset.le_sup (f := id) hp)
+    exact Nat.sub_lt (by omega) hpos
