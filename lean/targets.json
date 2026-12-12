@@ -24,6 +24,30 @@
           "value": "猜想比较从同一整数出发的两种过程的总步数，其中一种在每步选取最小质因子，另一种在每步选取最大质因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed index is two and it gives equality. From an allowed start the only reachable stopping state is zero.",
+        "correspondence": {
+          "conclusion": "The integer difference obtained by taking the largest-factor count away from the smallest-factor count is always nonnegative.",
+          "correspondence": "The natural recursion arguments represent current integers along the walks. The signed difference uses the same pair of counts at the same starting value as the original sequence.",
+          "definitions": "At each active state the recurrences subtract the current smallest or largest prime divisor, count one move, and continue on the remainder.",
+          "hypotheses": "The input is a natural number at least two. The prime divisor selection is recomputed at each step of either walk.",
+          "reviewer": "site-review-yyJv-PdAauwqWQnd4XDMdu4BIGHHEWlO7LG06713q0A",
+          "scope": "The target formalizes the complete third comment. The fourth comment about finite positive fibers is tracked under its own problem identifier.",
+          "source_statement": "The A399155 description defines the two counts. Its offset starts the sequence at two, and the third comment asserts nonnegativity at every such index."
+        },
+        "dependencies": "The target imports Mathlib for prime factors, finite suprema, natural-number descent and integer arithmetic. The supporting upstream citation records later comparison ingredients.",
+        "domains": "Starting values and step counts are natural numbers. The comparison uses their signed difference in the integers.",
+        "evidence": {
+          "audit_sha256": "6f5d5aa1fa9a04e81abb775c7989ca12f4c9999f075dfd751f7d70c5e2fdea44",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3b45b4313a39a4d2a2b23f16d7f38c1fc1b70195ab9dbe85fe102867108a69ed"
+        },
+        "nonvacuity": "The premise holds at two and all larger natural numbers. At six the two counts differ, so the comparison involves different walks.",
+        "preparer": "site-publication-ab85db31526e09767f026329d5b3f1ab5017f124",
+        "reviewer": "site-review-yyJv-PdAauwqWQnd4XDMdu4BIGHHEWlO7LG06713q0A",
+        "source_sha256": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5",
+        "target_digest": "f9c4cc156181f4a572396067bb0df4fc2a9ea61ca9fbb083b956f172c21cb721"
+      },
       "source": {
         "authors": [
           "Jaylen Dilkhush"
@@ -34,7 +58,7 @@
         "revision": "ab85db31526e09767f026329d5b3f1ab5017f124",
         "sha256": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9c4cc156181f4a572396067bb0df4fc2a9ea61ca9fbb083b956f172c21cb721"
     }
   }
