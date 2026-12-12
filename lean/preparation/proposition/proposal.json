@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n\\ge 2$, let $f(n)$ be the number of steps needed to reach $0$ from $n$ by repeatedly subtracting the smallest prime factor of the current integer.",
+      "id": "smallest-factor-walk",
+      "lean_fragment": "  stepsSmallest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsSmallest (n - n.minFac) + 1\n  termination_by n\n  decreasing_by\n    exact Nat.sub_lt (by omega) (Nat.minFac_pos n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each step subtracts the largest prime factor.",
+      "id": "greatest-factor-selection",
+      "lean_fragment": "  GreatestPrimeFactor (n : ℕ) : ℕ := n.primeFactors.sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g(n)$ be the corresponding count when each step subtracts the largest prime factor.",
+      "id": "largest-factor-walk",
+      "lean_fragment": "  stepsLargest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsLargest (n - GreatestPrimeFactor n) + 1\n  termination_by n\n  decreasing_by\n    have hn : 1 < n := by omega\n    obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.mpr hn\n    have hpos : 0 < n.primeFactors.sup id :=\n      lt_of_lt_of_le (Nat.prime_of_mem_primeFactors hp).pos (Finset.le_sup (f := id) hp)\n    exact Nat.sub_lt (by omega) hpos",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each walk starts at a natural number $n\\ge 2$ and recomputes its chosen prime factor at each step. Subtracting a prime divisor strictly decreases the current integer and leaves a nonnegative multiple of that prime. A positive remainder is at least $2$, so each walk reaches $0$.",
+      "id": "termination-and-recomputation",
+      "lean_fragment": "  stepsSmallest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsSmallest (n - n.minFac) + 1\n  termination_by n\n  decreasing_by\n    exact Nat.sub_lt (by omega) (Nat.minFac_pos n)\n\n  stepsLargest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsLargest (n - GreatestPrimeFactor n) + 1\n  termination_by n\n  decreasing_by\n    have hn : 1 < n := by omega\n    obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.mpr hn\n    have hpos : 0 < n.primeFactors.sup id :=\n      lt_of_lt_of_le (Nat.prime_of_mem_primeFactors hp).pos (Finset.le_sup (f := id) hp)\n    exact Nat.sub_lt (by omega) hpos",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(n)=f(n)-g(n)$.",
+      "id": "integer-difference",
+      "lean_fragment": "(stepsSmallest n : ℤ) - (stepsLargest n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall n\\in\\mathbb{N},\\quad n\\ge 2\\implies a(n)\\ge 0.$$",
+      "id": "universal-nonnegativity",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → 0 ≤ (stepsSmallest n : ℤ) - (stepsLargest n : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab85db31526e09767f026329d5b3f1ab5017f124",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement defines both terminating walks for every natural starting index at least two. It asks whether the smallest-factor count is always at least the largest-factor count, using the signed difference of their step counts.",
+      "credit": "The OEIS entry credits Jaylen Dilkhush and is dated August twentieth, twenty twenty-six. Its third comment states the conjecture without a separate byline. Antti Karttunen supplied the later cross-reference to the two count sequences. The Trureturing dossier records the published formula and bound used for the comparison.",
+      "motivation": "The two walks start at the same integer and remove an extreme prime divisor of the current value at each step. Their total lengths give a comparison between the smallest-factor and largest-factor rules.",
+      "statement": "For each natural number $n\\ge 2$, let $f(n)$ be the number of steps needed to reach $0$ from $n$ by repeatedly subtracting the smallest prime factor of the current integer. Let $g(n)$ be the corresponding count when each step subtracts the largest prime factor. Set $a(n)=f(n)-g(n)$.\n\nThe conjecture asserts that\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 2\\implies a(n)\\ge 0.$$",
+      "title": "Nonnegativity Conjecture for OEIS A399155"
+    },
+    "zh": {
+      "contribution": "冻结命题定义了从每个至少为二的自然数出发的两种终止过程。它用整数步数差表述猜想，询问最小质因子过程的步数是否总是至少与最大质因子过程一样多。",
+      "credit": "OEIS 条目署名 Jaylen Dilkhush，日期为二〇二六年八月二十日。猜想见评论栏第三条，该条无单独署名。Antti Karttunen 后来给出两条步数数列的交叉引用。Trureturing 题档记录了用于步数比较的已发表公式和上界。",
+      "motivation": "两种过程从同一个整数出发，每步减去当前整数的一个极端质因子。比较它们的总步数可以检验选取最小质因子和选取最大质因子的规则。",
+      "statement": "对每个自然数 $n\\ge 2$，从 $n$ 开始，每一步减去当前整数的最小质因子，记到达 $0$ 所需的步数为 $f(n)$。若每一步减去当前整数的最大质因子，记相应的步数为 $g(n)$。令 $a(n)=f(n)-g(n)$。\n\n猜想断言\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 2\\implies a(n)\\ge 0.$$",
+      "title": "OEIS A399155 的非负性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001828-9650-AllTermsOfA399155AreNonnegative",
+  "review_scope": {
+    "boundary_cases": "The first allowed index is two and it gives equality. From an allowed start the only reachable stopping state is zero.",
+    "correspondence": {
+      "conclusion": "The integer difference obtained by taking the largest-factor count away from the smallest-factor count is always nonnegative.",
+      "correspondence": "The natural recursion arguments represent current integers along the walks. The signed difference uses the same pair of counts at the same starting value as the original sequence.",
+      "definitions": "At each active state the recurrences subtract the current smallest or largest prime divisor, count one move, and continue on the remainder.",
+      "hypotheses": "The input is a natural number at least two. The prime divisor selection is recomputed at each step of either walk.",
+      "reviewer": "site-review-yyJv-PdAauwqWQnd4XDMdu4BIGHHEWlO7LG06713q0A",
+      "scope": "The target formalizes the complete third comment. The fourth comment about finite positive fibers is tracked under its own problem identifier.",
+      "source_statement": "The A399155 description defines the two counts. Its offset starts the sequence at two, and the third comment asserts nonnegativity at every such index."
+    },
+    "dependencies": "The target imports Mathlib for prime factors, finite suprema, natural-number descent and integer arithmetic. The supporting upstream citation records later comparison ingredients.",
+    "domains": "Starting values and step counts are natural numbers. The comparison uses their signed difference in the integers.",
+    "nonvacuity": "The premise holds at two and all larger natural numbers. At six the two counts differ, so the comparison involves different walks.",
+    "preparer": "site-publication-ab85db31526e09767f026329d5b3f1ab5017f124",
+    "reviewer": "site-review-yyJv-PdAauwqWQnd4XDMdu4BIGHHEWlO7LG06713q0A",
+    "source_sha256": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5",
+    "target_digest": "f9c4cc156181f4a572396067bb0df4fc2a9ea61ca9fbb083b956f172c21cb721"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaylen Dilkhush"
+    ],
+    "locator": "Third entry in the Comments section of OEIS A399155. The entry description defines the sequence and the Offset section gives its starting index.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Jaylen Dilkhush as its author. The conjecture is the third Comments entry and carries no separate byline. The second Formula entry credits Antti Karttunen for the later cross-reference to OEIS A175126 and A309892. The fixed Trureturing dossier records that a formula for the smallest-factor count and a bound for the largest-factor count imply the comparison.",
+    "revision": "ab85db31526e09767f026329d5b3f1ab5017f124",
+    "sha256": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5"
+  },
+  "source_digest": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5",
+  "sources": {
+    "README.md": {
+      "sha256": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → 0 ≤ (stepsSmallest n : ℤ) - (stepsLargest n : ℤ)\nwhere\n  GreatestPrimeFactor (n : ℕ) : ℕ := n.primeFactors.sup id\n\n  stepsSmallest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsSmallest (n - n.minFac) + 1\n  termination_by n\n  decreasing_by\n    exact Nat.sub_lt (by omega) (Nat.minFac_pos n)\n\n  stepsLargest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsLargest (n - GreatestPrimeFactor n) + 1\n  termination_by n\n  decreasing_by\n    have hn : 1 < n := by omega\n    obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.mpr hn\n    have hpos : 0 < n.primeFactors.sup id :=\n      lt_of_lt_of_le (Nat.prime_of_mem_primeFactors hp).pos (Finset.le_sup (f := id) hp)\n    exact Nat.sub_lt (by omega) hpos\n",
+    "state": "preparing",
+    "target_digest": "f9c4cc156181f4a572396067bb0df4fc2a9ea61ca9fbb083b956f172c21cb721"
+  },
+  "target_id": "proposition"
+}
