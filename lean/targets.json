@@ -31,11 +31,11 @@
         "locator": "Third entry in the Comments section of OEIS A399155. The entry description defines the sequence and the Offset section gives its starting index.",
         "path": "README.md",
         "prior_credit": "The OEIS entry credits Jaylen Dilkhush as its author. The conjecture is the third Comments entry and carries no separate byline. The second Formula entry credits Antti Karttunen for the later cross-reference to OEIS A175126 and A309892. The fixed Trureturing dossier records that a formula for the smallest-factor count and a bound for the largest-factor count imply the comparison.",
-        "revision": "57a333e4a2a23ee6f98b46178d62d389fb1440dc",
-        "sha256": "f89b93a5c3c73b29bf67f26d616c2f6694ffa52d4145641149e1ed062eb93283"
+        "revision": "ab85db31526e09767f026329d5b3f1ab5017f124",
+        "sha256": "7d4a60923080bb343729a2dcdea325cb773c42772e4990557efc89a5a66407b5"
       },
       "state": "preparing",
-      "target_digest": "358488e048e84c72f6e76705bb35de5f4b64293e3c211407df587fb3288566f8"
+      "target_digest": "f9c4cc156181f4a572396067bb0df4fc2a9ea61ca9fbb083b956f172c21cb721"
     }
   }
 }
